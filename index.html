@@ -948,13 +948,11 @@
       </div>
       <p id="selection-status" class="selection-status">請選擇 Grade 與 Unit。</p>
       <div class="question-count-wrap">
-        <label for="total-question-input">📝 想考幾題？</label>
-        <div><input id="total-question-input" class="count-input" type="number" min="1" max="15" value="15">
-        <span id="available-word-count">可考單字：尚未選擇範圍</span></div>
+        <span id="available-word-count">可考單字：尚未選擇範圍</span>
       </div>
       <div class="grade-unit-panel">
         <strong>🎯 分配各題型題數</strong>
-        <p>拖拉調整題數；0 代表不考。可保留未分配題數。</p>
+        <p>拖拉選擇各題型的題數；0 代表不考。拉幾題就考幾題。</p>
         <div class="type-slider-row"><div class="type-slider-head"><span>1. 單詞選擇</span><b id="choice-count">0</b></div><input id="choice-slider" type="range" min="0" max="1" value="0"></div>
         <div class="type-slider-row"><div class="type-slider-head"><span>2. 字母排序</span><b id="scramble-count">0</b></div><input id="scramble-slider" type="range" min="0" max="1" value="0"></div>
         <div class="type-slider-row"><div class="type-slider-head"><span>3. 字母填空</span><b id="blank-count">0</b></div><input id="blank-slider" type="range" min="0" max="1" value="0"></div>
@@ -1507,16 +1505,16 @@
       });
     }
     async function refreshWords(){
-      const status=document.getElementById('selection-status'), label=document.getElementById('available-word-count'), input=document.getElementById('total-question-input');
+      const status=document.getElementById('selection-status'), label=document.getElementById('available-word-count');
       if(!selectedGrades.size||!selectedUnits.size){availableVocabulary=[];label.textContent='可考單字：請選擇範圍';status.textContent='請至少選擇一個 Grade 與 Unit。';updateSliders();return;}
       const {data,error}=await db.from('vocabulary').select('id,word,meaning,grade,unit,image_url').in('grade',[...selectedGrades].map(Number));
       if(error){status.textContent='單字讀取失敗';return;}
       availableVocabulary=[...new Map((data||[]).filter(v=>selectedUnits.has(`${v.grade}::${v.unit}`)&&v.word&&v.meaning).map(v=>[normalizeAnswer(v.word),v])).values()];
-      const n=availableVocabulary.length;label.textContent=`可考單字：${n} 個`;input.max=String(n||1);input.value=String(Math.min(Math.max(1,Number(input.value)||Math.min(15,n)),n||1));
+      const n=availableVocabulary.length;label.textContent=`可考單字：${n} 個`;
       status.textContent=`已選 ${selectedGrades.size} 個年級、${selectedUnits.size} 個 Unit，共 ${n} 個不重複單字。`;updateSliders();
     }
     function updateSliders(changed=null){
-      const total=Math.max(1,Number(document.getElementById('total-question-input').value)||1),keys=['choice','scramble','blank'];
+      const total=availableVocabulary.length,keys=['choice','scramble','blank'];
       if(changed){const others=keys.filter(k=>k!==changed).reduce((sum,k)=>sum+Number(document.getElementById(k+'-slider').value),0);const el=document.getElementById(changed+'-slider');if(Number(el.value)+others>total)el.value=Math.max(0,total-others);}
       else {
         let remaining=total;
@@ -1525,7 +1523,7 @@
       const vals=keys.map(k=>Number(document.getElementById(k+'-slider').value)||0),sum=vals.reduce((a,b)=>a+b,0);
       keys.forEach((k,i)=>{const el=document.getElementById(k+'-slider');el.max=String(Math.max(0,total-(sum-vals[i])));document.getElementById(k+'-count').textContent=vals[i];});
       gameQuestionCounts=Object.fromEntries(keys.map((k,i)=>[k,vals[i]]));
-      document.getElementById('allocation-status').textContent=`已分配 ${sum} / ${total} 題${sum<total?'（剩餘不出題）':''}`;
+      document.getElementById('allocation-status').textContent=`已分配 ${sum} 題${Math.max(0,total-sum)>0?`｜尚可選 ${total-sum} 個單字`:''}`;
       document.getElementById('start-btn').disabled=sum===0||!availableVocabulary.length;
     }
 
@@ -1888,7 +1886,7 @@
       if(resultSaved)return;resultSaved=true;
       const totalWrongs=questions.reduce((sum,q)=>sum+q.wrongCount,0),status=document.getElementById('leaderboard-status');
       if(!db){status.textContent='尚未設定 Supabase，成績暫時不會寫入資料庫。';return;}
-      const note={total_questions:questions.length,requested_total_questions:Number(document.getElementById('total-question-input').value),
+      const note={total_questions:questions.length,
         grades:gameGrades,units:gameUnits,question_types:gameQuestionCounts};
       const {error}=await db.from('scores_v2').insert({player_name:(playerName||'小朋友').slice(0,30),duration_seconds:elapsedSeconds,
         wrong_answers:totalWrongs,total_questions:questions.length,grade:gameGrades.length===1?gameGrades[0]:null,
@@ -1988,7 +1986,6 @@
       });gradeRoot.appendChild(label);
     }
     loadLeaderboard();
-    document.getElementById('total-question-input').addEventListener('input',()=>updateSliders());
     ['choice','scramble','blank'].forEach(key=>document.getElementById(key+'-slider').addEventListener('input',()=>updateSliders(key)));
     loadPronunciationSettings();
     refreshPronunciationVoices();
