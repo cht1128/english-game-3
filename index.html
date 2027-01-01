@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>快樂英文單字大挑戰</title>
+  <style>
+    /* =====================================================================
+       1. BASE & RESET STYLES (Zero-dependency, Kid-friendly Theme)
+       ===================================================================== */
+    :root {
+      --bg-grad-1: #fff8e7;
+      --bg-grad-2: #e6f7ff;
+      --bg-grad-3: #fef0f5;
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --primary: #ff9f43;
+      --primary-dark: #d96400;
+      --blue: #3b82f6;
+      --blue-dark: #1d4ed8;
+      --green: #10b981;
+      --green-dark: #047857;
+      --rose: #f43f5e;
+      --rose-dark: #be123c;
+      --violet: #8b5cf6;
+      --amber-light: #fef3c7;
+      --surface: rgba(255, 255, 255, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Rounded Mplus 1c", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 50%, var(--bg-grad-3) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      padding: 12px 14px;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       2. CARDS & 3D TACTILE BUTTONS
+       ===================================================================== */
+    .card {
+      background: var(--surface);
+      border-radius: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      border: 4px solid #fde68a;
+      padding: 20px;
+    }
+
+    .card-quiz {
+      border-color: #bae6fd;
+      padding: 16px 18px 20px;
+    }
+
+    .card-summary {
+      border-color: #a7f3d0;
+      padding: 20px 18px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-3d {
+      border-radius: 999px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffb142 0%, #ff7f11 100%);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--primary-dark), 0 8px 14px rgba(255, 127, 17, 0.25);
+      padding: 14px 36px;
+      font-size: 1.25rem;
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--primary-dark);
+    }
+
+    .btn-success {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--green-dark), 0 8px 14px rgba(16, 185, 129, 0.25);
+      padding: 13px 32px;
+      font-size: 1.15rem;
+      min-width: 190px;
+    }
+    .btn-success:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--green-dark);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--blue-dark);
+      padding: 8px 18px;
+      font-size: 0.98rem;
+    }
+    .btn-blue:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--blue-dark);
+    }
+
+    .btn-nav {
+      background: #fff;
+      color: var(--text-main);
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 #cbd5e1;
+      padding: 11px 18px;
+      font-size: 1rem;
+      font-weight: 800;
+      flex: 1;
+      max-width: 180px;
+    }
+    .btn-nav:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .btn-quit {
+      background: #fff1f2;
+      color: #e11d48;
+      border: 2px solid #fecdd3;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .btn-quit:active {
+      background: #ffe4e6;
+    }
+
+    .btn-clear {
+      background: #f8fafc;
+      color: #64748b;
+      border: 2px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .btn-clear:hover:not(:disabled) {
+      color: #e11d48;
+      border-color: #fda4af;
+      background: #fff1f2;
+    }
+
+    /* =====================================================================
+       3. START SCREEN
+       ===================================================================== */
+    .start-icons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .start-icon-box {
+      width: 68px;
+      height: 68px;
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+    .start-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #f59e0b;
+      margin: 0 0 6px;
+      letter-spacing: 0.5px;
+    }
+    .start-subtitle {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+    .highlight-num {
+      color: var(--rose);
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .types-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 480px) {
+      .types-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .type-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+    }
+    .type-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .type-1 { background: #f0f9ff; border-color: #bae6fd; color: #075985; }
+    .type-1 .type-badge { background: #38bdf8; }
+    .type-2 { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .type-2 .type-badge { background: #34d399; }
+    .type-3 { background: #f5f3ff; border-color: #ddd6fe; color: #5b21b6; }
+    .type-3 .type-badge { background: #a78bfa; }
+    .type-4 { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+    .type-4 .type-badge { background: #fb7185; }
+
+    .type-name { font-weight: 900; font-size: 0.95rem; }
+    .type-desc { font-size: 0.8rem; opacity: 0.85; font-weight: 600; }
+
+    .selection-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+    .selection-field label {
+      display: block;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 5px;
+      text-align: left;
+    }
+    .selection-field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 2px solid #fbbf24;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text-main);
+      font: inherit;
+      font-weight: 700;
+    }
+    .selection-status {
+      min-height: 20px;
+      margin: -5px 0 12px;
+      color: var(--text-muted);
+      font-size: .82rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    .name-input-group {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .name-label {
+      display: block;
+      font-weight: 800;
+      color: #b45309;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+    .name-input {
+      width: 100%;
+      max-width: 280px;
+      padding: 10px 16px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-align: center;
+      border: 3px solid #fbbf24;
+      border-radius: 14px;
+      outline: none;
+      color: var(--text-main);
+      background: #fff;
+    }
+    .name-input:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+
+    /* =====================================================================
+       4. QUIZ SCREEN
+       ===================================================================== */
+    .top-bar {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 8px 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 2px solid #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .solved-pill {
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .timer-pill {
+      background: #e0f2fe;
+      border: 2px solid #7dd3fc;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-pills-wrap {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 8px;
+      border: 2px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .nav-pills {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px;
+    }
+    @media (max-width: 560px) {
+      .nav-pills {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+    .pill-btn {
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .pill-btn.active {
+      background: #fbbf24;
+      border-color: #d97706;
+      color: #fff;
+      transform: scale(1.06);
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.35);
+    }
+    .pill-btn.solved:not(.active) {
+      background: #d1fae5;
+      border-color: #34d399;
+      color: #065f46;
+    }
+    .pill-btn.wrong:not(.active):not(.solved) {
+      background: #ffe4e6;
+      border-color: #fda4af;
+      color: #be123c;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .q-badge {
+      background: #0ea5e9;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .q-type-tag {
+      font-weight: 800;
+      color: #475569;
+      font-size: 0.92rem;
+    }
+    .q-done-tag {
+      background: #d1fae5;
+      color: #047857;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .illustration-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 6px 0 12px;
+    }
+    .svg-frame {
+      width: 138px;
+      height: 138px;
+      background: linear-gradient(180deg, #fffbeb 0%, #f0f9ff 100%);
+      border: 3px solid #fde68a;
+      border-radius: 24px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .hint-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .meaning-text {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    .q-instruction {
+      text-align: center;
+      font-weight: 800;
+      color: #475569;
+      font-size: 0.98rem;
+      margin: 0 0 14px;
+    }
+
+    .interaction-area {
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Type 1: Multiple Choice */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+    }
+    @media (max-width: 420px) {
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .choice-btn {
+      background: #fff;
+      border: 3px solid #bae6fd;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #1e293b;
+      box-shadow: 0 4px 0 #bae6fd;
+      letter-spacing: 0.5px;
+    }
+    .choice-btn.selected {
+      background: #38bdf8;
+      border-color: #0284c7;
+      color: #fff;
+      box-shadow: 0 4px 0 #0284c7;
+    }
+    .choice-btn.correct {
+      background: #34d399;
+      border-color: #059669;
+      color: #fff;
+      box-shadow: 0 4px 0 #059669;
+    }
+
+    /* Type 2 & 3: Letter Boxes / Tiles */
+    .slots-row,
+    .tiles-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .letter-slot {
+      width: 42px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-slot.filled {
+      border-style: solid;
+      border-color: #f59e0b;
+      background: #fef3c7;
+    }
+    .letter-slot.solved {
+      border-style: solid;
+      border-color: #10b981;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .letter-tile {
+      width: 44px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid #0284c7;
+      background: #38bdf8;
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-tile:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0284c7;
+    }
+    .letter-tile.used {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      box-shadow: none;
+    }
+
+    .word-space {
+      display: inline-flex;
+      width: 22px;
+      min-width: 22px;
+      flex: 0 0 22px;
+      align-self: center;
+      height: 1px;
+      margin: 0 2px;
+    }
+
+    .blank-hint {
+      width: 42px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid #c4b5fd;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 1.4rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .blank-input {
+      width: 42px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid #7dd3fc;
+      background: #fff;
+      color: #0f172a;
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-align: center;
+      text-transform: lowercase;
+      outline: none;
+      font-family: inherit;
+    }
+    .blank-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+      transform: scale(1.06);
+    }
+    .blank-input.solved {
+      border-color: #10b981;
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* Type 4: Full Spelling */
+    .submit-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    /* =====================================================================
+       5. SUMMARY SCREEN (Screenshot-friendly, fits single viewport)
+       ===================================================================== */
+    .summary-trophy {
+      font-size: 3.4rem;
+      line-height: 1;
+      margin-bottom: 6px;
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+    .summary-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #059669;
+      margin: 0 0 4px;
+    }
+    .summary-subtitle {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      border-radius: 18px;
+      padding: 12px 10px;
+      border: 2px solid transparent;
+    }
+    .stat-time { background: #f0f9ff; border-color: #bae6fd; color: #0369a1; }
+    .stat-wrong { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .stat-label { font-size: 0.82rem; font-weight: 800; opacity: 0.9; }
+    .stat-value { font-size: 1.3rem; font-weight: 900; margin-top: 2px; }
+
+    /* Collapsible Details */
+    details.error-details {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      text-align: left;
+      overflow: hidden;
+    }
+    details.error-details summary {
+      padding: 11px 14px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #334155;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.error-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.error-details summary::after {
+      content: "▼ 展開查看";
+      font-size: 0.82rem;
+      color: #3b82f6;
+      font-weight: 800;
+    }
+    details.error-details[open] summary::after {
+      content: "▲ 收起明細";
+    }
+    .summary-table-wrap {
+      max-height: 220px;
+      overflow-y: auto;
+      border-top: 2px solid #e2e8f0;
+    }
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.summary-table th {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 900;
+      padding: 7px 6px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+    }
+    table.summary-table td {
+      padding: 7px 6px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-weight: 700;
+      background: #fff;
+    }
+    .badge-ok {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+    .badge-err {
+      background: #ffe4e6;
+      color: #be123c;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .leaderboard {
+      margin: 14px 0 16px;
+      padding: 12px;
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      background: #fffbeb;
+      text-align: left;
+    }
+    .leaderboard h3 { margin: 0 0 8px; text-align: center; color: #92400e; }
+    .leaderboard-status { margin: 0 0 8px; text-align: center; color: #64748b; font-size: .85rem; }
+    .leaderboard-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .leaderboard-table th, .leaderboard-table td { padding: 7px 5px; text-align: center; border-bottom: 1px solid #fde68a; }
+    .leaderboard-table th { color: #92400e; }
+    .leaderboard-empty { text-align: center; color: #64748b; padding: 12px 4px; }
+
+    /* =====================================================================
+       6. ANIMATIONS & CSS CONFETTI
+       ===================================================================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    @keyframes bounceCelebrate {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.04); }
+    }
+    .animate-pop { animation: popIn 0.3s ease-out; }
+    .animate-shake { animation: shake 0.4s ease-in-out; }
+    .animate-celebrate { animation: bounceCelebrate 0.45s ease-in-out; }
+
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9999;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: 30%;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      animation: confettiFall 1.4s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6);
+        opacity: 0;
+      }
+    }
+  
+    /* Unobtrusive pronunciation settings */
+    .pronunciation-settings-link {
+      border: 0; background: transparent; color: #8792a5; font-size: 13px;
+      padding: 5px 9px; cursor: pointer; text-decoration: underline;
+      text-underline-offset: 3px; box-shadow: none;
+    }
+    .pronunciation-settings-link:hover { color: #526b9b; }
+    .pronunciation-modal {
+      position: fixed; inset: 0; z-index: 10000; display: grid;
+      place-items: center; padding: 18px;
+    }
+    .pronunciation-modal.hidden { display: none; }
+    .pronunciation-modal-backdrop {
+      position: absolute; inset: 0; background: rgba(24, 35, 55, .48);
+      backdrop-filter: blur(3px);
+    }
+    .pronunciation-modal-panel {
+      position: relative; z-index: 1; width: min(100%, 470px);
+      max-height: min(86vh, 680px); overflow-y: auto; background: #fff;
+      border-radius: 18px; padding: 23px; box-shadow: 0 18px 60px rgba(20,35,60,.25);
+      color: #34415a;
+    }
+    .pronunciation-modal-panel h2 { margin: 0 35px 7px 0; font-size: 22px; }
+    .pronunciation-modal-note { color: #7b8799; font-size: 13px; line-height: 1.55; margin: 0 0 17px; }
+    .pronunciation-close-btn {
+      position: absolute; right: 13px; top: 10px; border: 0; background: transparent;
+      color: #8290a4; font-size: 28px; line-height: 1; padding: 5px 9px; cursor: pointer;
+    }
+    .pronunciation-option {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      margin: 8px 0; border: 1px solid #e5eaf2; border-radius: 11px; cursor: pointer;
+    }
+    .pronunciation-option input { margin-top: 3px; accent-color: #6485c5; }
+    .pronunciation-option strong { display: block; font-size: 14px; }
+    .pronunciation-option small { display: block; margin-top: 3px; color: #7c899b; font-size: 12px; line-height: 1.45; }
+    .pronunciation-manual-wrap { margin: 12px 0; }
+    .pronunciation-manual-wrap.hidden { display: none; }
+    .pronunciation-manual-wrap label { display: block; font-size: 13px; margin-bottom: 6px; }
+    .pronunciation-manual-wrap select { width: 100%; min-height: 40px; border: 1px solid #d8dfeb; border-radius: 9px; padding: 8px; }
+    .pronunciation-status {
+      background: #f4f7fb; color: #66758b; padding: 10px 12px; border-radius: 9px;
+      font-size: 12px; line-height: 1.5; margin-top: 12px;
+    }
+    .pronunciation-modal-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 16px; }
+    .pronunciation-modal-actions button { font-size: 13px; padding: 9px 15px; }
+    @media (max-width: 480px) {
+      .pronunciation-modal-panel { padding: 19px; }
+      .pronunciation-modal-actions { justify-content: stretch; }
+      .pronunciation-modal-actions button { flex: 1; }
+    }
+
+    .leaderboard-filters {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin: 12px 0 8px; text-align: left;
+    }
+    .leaderboard-filters label {
+      display: block; font-size: 12px; color: #7b8799; margin: 0 0 5px;
+    }
+    .leaderboard-filters select {
+      width: 100%; min-height: 37px; border: 1px solid #ead9a6;
+      border-radius: 8px; padding: 6px 9px; background: #fff;
+      color: #57452a; font-size: 13px;
+    }
+    @media (max-width: 420px) {
+      .leaderboard-filters { grid-template-columns: 1fr; gap: 7px; }
+    }
+    .grade-unit-panel{background:#fffbeb;border:2px solid #fde68a;border-radius:16px;padding:12px;margin:10px 0}
+    .grade-options,.unit-options{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+    .pick-chip{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border:1px solid #f3d58a;border-radius:10px;background:#fff;font-weight:700;font-size:.85rem}
+    .unit-grade-block{margin-top:9px;padding-top:8px;border-top:1px dashed #e8c978}
+    .question-count-wrap{text-align:left;margin:12px 0}
+    .count-input{width:75px;padding:7px;border:2px solid #fbbf24;border-radius:9px;font:inherit;font-weight:800}
+    .type-slider-row{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:9px;margin-top:8px}
+    .type-slider-row input{width:100%;accent-color:#10b981}
+    .type-slider-head{display:flex;justify-content:space-between;font-weight:800}
+    .type-slider-head b{font-size:1.15rem;color:#047857}
+    .allocation-status{text-align:center;font-weight:800;color:#64748b;margin-top:8px}
+    .version-label {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 11px;
+      margin: 20px 0 12px;
+      letter-spacing: 0.5px;
+    }
+</style>
+</head>
+<body>
+  <!-- CSS Confetti Overlay -->
+  <div id="confetti-layer"></div>
+
+  <div class="app-container">
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="start-screen" class="card animate-pop">
+      <div class="start-icons">
+        <div class="start-icon-box" style="animation-delay:0s;display:grid;place-items:center;font-size:46px;">🐿️</div>
+        <div class="start-icon-box" style="animation-delay:0.4s;display:grid;place-items:center;font-size:46px;">🦜</div>
+        <div class="start-icon-box" style="animation-delay:0.8s;display:grid;place-items:center;font-size:46px;">🦋</div>
+      </div>
+
+      <h1 class="start-title">快樂英文單字大挑戰</h1>
+      <p class="start-subtitle">自訂你的測驗範圍與題型，開始挑戰！</p>
+
+      <div class="grade-unit-panel">
+        <strong>📚 選擇年級（可複選）</strong>
+        <div id="grade-options" class="grade-options"></div>
+        <div style="margin-top:12px"><strong>📖 選擇 Unit（可跨年級複選）</strong>
+          <div id="unit-options" style="margin-top:8px">請先選擇年級</div>
+        </div>
+      </div>
+      <p id="selection-status" class="selection-status">請選擇 Grade 與 Unit。</p>
+      <div class="question-count-wrap">
+        <label for="total-question-input">📝 想考幾題？</label>
+        <div><input id="total-question-input" class="count-input" type="number" min="1" max="15" value="15">
+        <span id="available-word-count">可考單字：尚未選擇範圍</span></div>
+      </div>
+      <div class="grade-unit-panel">
+        <strong>🎯 分配各題型題數</strong>
+        <p>拖拉調整題數；0 代表不考。可保留未分配題數。</p>
+        <div class="type-slider-row"><div class="type-slider-head"><span>1. 單詞選擇</span><b id="choice-count">0</b></div><input id="choice-slider" type="range" min="0" max="1" value="0"></div>
+        <div class="type-slider-row"><div class="type-slider-head"><span>2. 字母排序</span><b id="scramble-count">0</b></div><input id="scramble-slider" type="range" min="0" max="1" value="0"></div>
+        <div class="type-slider-row"><div class="type-slider-head"><span>3. 字母填空</span><b id="blank-count">0</b></div><input id="blank-slider" type="range" min="0" max="1" value="0"></div>
+        <div id="allocation-status" class="allocation-status">已分配 0 題</div>
+      </div>
+
+      <div class="name-input-group">
+        <label for="player-name-input" class="name-label">✏️ 小朋友，請問你叫什麼名字？</label>
+        <input
+          type="text"
+          id="player-name-input"
+          class="name-input"
+          placeholder="請輸入你的名字"
+          maxlength="20"
+          autocomplete="off"
+        />
+      </div>
+
+      <div style="text-align:center;">
+        <button id="start-btn" type="button" class="btn-3d btn-primary">
+          🚀 開始考試
+        </button>
+        <div style="margin-top:10px;">
+          <button id="pronunciation-settings-btn" type="button" class="pronunciation-settings-link">
+            🔊 發音選項
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pronunciation settings: available from the homepage only -->
+    <div id="pronunciation-modal" class="pronunciation-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pronunciation-modal-title">
+      <div class="pronunciation-modal-backdrop" data-close-pronunciation="true"></div>
+      <section class="pronunciation-modal-panel">
+        <button id="pronunciation-close-btn" class="pronunciation-close-btn" type="button" aria-label="關閉">×</button>
+        <h2 id="pronunciation-modal-title">🔊 發音設定</h2>
+        <p class="pronunciation-modal-note">這是附加設定，不影響遊戲題目。設定會保存在這台裝置的瀏覽器中。</p>
+
+        <label class="pronunciation-option">
+          <input type="radio" name="pronunciation-mode" value="auto" checked>
+          <span><strong>自動推薦</strong><small>Google US English 優先；沒有時選擇合適的美式英文，再退回其他英文。</small></span>
+        </label>
+        <label class="pronunciation-option">
+          <input type="radio" name="pronunciation-mode" value="manual">
+          <span><strong>手動選擇</strong><small>從目前裝置提供的英文語音中挑選。</small></span>
+        </label>
+        <label class="pronunciation-option">
+          <input type="radio" name="pronunciation-mode" value="bubbles">
+          <span><strong>🫧 Bubbles 搞笑模式</strong><small>只有裝置真的提供 Bubbles 語音時才會使用。</small></span>
+        </label>
+
+        <div id="pronunciation-manual-wrap" class="pronunciation-manual-wrap hidden">
+          <label for="pronunciation-voice-select">選擇英文語音</label>
+          <select id="pronunciation-voice-select"></select>
+        </div>
+        <div id="pronunciation-status" class="pronunciation-status">正在讀取裝置語音…</div>
+        <div class="pronunciation-modal-actions">
+          <button id="pronunciation-test-btn" type="button" class="btn-3d btn-primary">▶ 試聽</button>
+          <button id="pronunciation-done-btn" type="button" class="btn-3d btn-secondary">完成</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 2. QUIZ SCREEN ==================== -->
+    <section id="quiz-screen" class="hidden">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <span class="solved-pill" id="solved-badge">已完成 0/15</span>
+          <button id="quit-btn" type="button" class="btn-quit">🚪 放棄</button>
+        </div>
+        <div class="top-bar-right">
+          <div class="timer-pill">
+            <span>⏱️</span>
+            <span id="timer-display">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Number Navigator (1-15) -->
+      <div class="nav-pills-wrap">
+        <div class="nav-pills" id="question-nav"></div>
+      </div>
+
+      <!-- Single Question Card -->
+      <main id="question-card" class="card card-quiz">
+        <div class="q-header">
+          <div>
+            <span id="q-number-badge" class="q-badge">第 1 題</span>
+            <span id="q-type-tag" class="q-type-tag">單詞選擇</span>
+          </div>
+          <span id="q-done-tag" class="q-done-tag hidden">✅ 已答對</span>
+        </div>
+
+        <div class="illustration-area">
+          <div id="word-illustration" class="svg-frame"><span>🖼️</span></div>
+          <div class="hint-row">
+            <span id="word-meaning" class="meaning-text">松鼠</span>
+            <button id="speak-btn" type="button" class="btn-3d btn-blue">🔊 聽發音</button>
+          </div>
+        </div>
+
+        <p id="q-instruction" class="q-instruction">請選出拼寫正確的英文單字：</p>
+
+        <div id="interaction-area" class="interaction-area"></div>
+
+        <div id="feedback-box" class="feedback-box hidden"></div>
+
+        <div class="submit-wrap">
+          <button id="submit-btn" type="button" class="btn-3d btn-success">✔️ 送出答案</button>
+        </div>
+      </main>
+
+      <!-- Bottom Previous / Next -->
+      <div class="bottom-nav">
+        <button id="prev-btn" type="button" class="btn-nav">⬅️ 上一題</button>
+        <button id="next-btn" type="button" class="btn-nav">下一題 ➡️</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SUMMARY SCREEN (Screenshot-friendly) ==================== -->
+    <section id="summary-screen" class="card card-summary hidden animate-pop" style="text-align:center;">
+      <div class="summary-trophy">🏆🌟</div>
+      <h2 id="summary-title" class="summary-title">恭喜 小朋友 全部答對！</h2>
+      <p class="summary-subtitle">你完成了這次的單字挑戰，真是太厲害了！</p>
+
+      <div class="stats-row">
+        <div class="stat-card stat-time">
+          <div class="stat-label">⏱️ 總花費時間</div>
+          <div id="summary-time" class="stat-value">0 分 0 秒</div>
+        </div>
+        <div class="stat-card stat-wrong">
+          <div class="stat-label">❌ 總答錯次數</div>
+          <div id="summary-wrongs" class="stat-value">0 次</div>
+        </div>
+      </div>
+
+      <!-- Collapsible Wrong-Answer Details (Collapsed by default) -->
+      <details id="error-details" class="error-details">
+        <summary>📋 錯題明細</summary>
+        <div class="summary-table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>題號</th>
+                <th>題型</th>
+                <th>單字</th>
+                <th>答錯次數</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <section class="leaderboard" aria-labelledby="leaderboard-heading">
+        <h3 id="leaderboard-heading">📋 成績紀錄</h3>
+        <p id="leaderboard-status" class="leaderboard-status">正在載入成績紀錄…</p>
+        <div class="summary-table-wrap"><table class="leaderboard-table">
+          <thead><tr><th>名字</th><th>題數</th><th>時間</th><th>答錯</th><th>日期</th></tr></thead>
+          <tbody id="leaderboard-body"><tr><td colspan="5" class="leaderboard-empty">載入中…</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <button id="retry-btn" type="button" class="btn-3d btn-primary">
+        🏠 回到首頁
+      </button>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // =========================================================================
+    // Supabase settings: replace both values with your Supabase project details.
+    // Use the publishable/anon key only. Never put a service_role key in this file.
+    // =========================================================================
+    const SUPABASE_URL = 'https://jywgslaxtpsjuowuhevt.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_ay_dFOjCEyMWLaG7k1bq7A_h_4ojPzq';
+    const supabaseReady =
+      SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('YOUR_') &&
+      !SUPABASE_ANON_KEY.includes('YOUR_') &&
+      window.supabase;
+    const db = supabaseReady
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    // =========================================================================
+    // 1. QUESTION TYPES & IMAGE LOOKUP
+    // =========================================================================
+    const QUESTION_TYPES = [
+      { key: 'choice', label: '單詞選擇', instruction: '請選出拼寫正確的英文單字：' },
+      { key: 'scramble', label: '字母排序', instruction: '點選下方字母方塊，依序拼出完整單字：' },
+      { key: 'blank', label: '字母填空', instruction: '請在空格中填入缺少的英文字母：' }
+    ];
+    const IMAGE_CACHE = new Map();
+    const FALLBACK_IMAGE = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140"><rect width="140" height="140" rx="18" fill="#fff7df"/><text x="70" y="88" font-size="62" text-anchor="middle">📚</text></svg>'
+    );
+
+    // =========================================================================
+    // Image loading: use only image_url stored in Supabase vocabulary records.
+    // No Wikimedia / web image search and no localStorage image cache.
+    // =========================================================================
+    function loadQuestionImage(vocab) {
+      const image = document.getElementById('question-image');
+      if (!image) return;
+
+      image.alt = vocab?.word || '';
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = FALLBACK_IMAGE;
+      };
+
+      const savedImageUrl = String(vocab?.image_url || '').trim();
+      image.src = savedImageUrl || FALLBACK_IMAGE;
+    }
+
+    // =========================================================================
+    // 2. STATE
+    // =========================================================================
+    let playerName = '';
+    let gameGrade = null;
+    let gameUnit = '';
+    let gameGrades=[]; let gameUnits=[]; let gameQuestionCounts={choice:0,scramble:0,blank:0}; let availableVocabulary=[];
+    let selectedVocabulary = [];
+    let distractorVocabulary = [];
+    let questions = [];
+    let currentIndex = 0;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let lastQuizSignature = '';
+    let audioCtx = null;
+    let resultSaved = false;
+
+    // Hidden Test Shortcut: 5 consecutive taps on Question 1 pill
+    let q1TapCount = 0;
+    let q1TapResetTimer = null;
+
+    // =========================================================================
+    // 3. UTILITIES: SHUFFLE, SOUND, SPEECH, CONFETTI
+    // =========================================================================
+    // Remove spaces (and other whitespace) for spelling interactions.
+    // Display text remains unchanged, e.g. 'cotton candy'.
+    function normalizeAnswer(word) {
+      return String(word ?? '').toLowerCase().replace(/\s+/g, '').trim();
+    }
+
+    // Return letter positions after which a visual word-space should appear.
+    // Spaces are displayed in the answer area but never become input slots.
+    function getWordBreakPositions(word) {
+      const parts = String(word ?? '').trim().split(/\s+/).filter(Boolean);
+      const breaks = new Set();
+      let position = 0;
+      parts.forEach((part, index) => {
+        position += part.length;
+        if (index < parts.length - 1) breaks.add(position - 1);
+      });
+      return breaks;
+    }
+
+    function appendWordSpace(row) {
+      const spacer = document.createElement('span');
+      spacer.className = 'word-space';
+      spacer.setAttribute('aria-hidden', 'true');
+      spacer.textContent = '\u00a0';
+      row.appendChild(spacer);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSuccessSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.08);
+          osc.stop(ctx.currentTime + i * 0.08 + 0.28);
+        });
+      } catch (e) {}
+    }
+
+    function playWrongSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const notes = [280, 210];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + i * 0.12 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.12);
+          osc.stop(ctx.currentTime + i * 0.12 + 0.22);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // Pronunciation settings (homepage modal; saved per browser/device)
+    // =========================================================================
+    const pronunciationState = {
+      mode: 'auto',
+      voiceURI: '',
+      voices: []
+    };
+    const pronunciationFemaleHints = /samantha|ava|jenny|aria|zira|susan|karen|victoria|allison|joanna|sara|natasha|emma|olivia|amy|libby|tessa|moira|female/i;
+
+    function getEnglishVoices() {
+      if (!('speechSynthesis' in window)) return [];
+      return window.speechSynthesis.getVoices().filter(v => /^en([_-]|$)/i.test(v.lang || ''));
+    }
+
+    function getAutomaticVoice() {
+      const voices = pronunciationState.voices;
+      return voices.find(v => /google\s*us\s*english/i.test(v.name)) ||
+        voices.filter(v => /^en[-_]US$/i.test(v.lang || '')).find(v => pronunciationFemaleHints.test(v.name)) ||
+        voices.find(v => /^en[-_]US$/i.test(v.lang || '')) ||
+        voices[0] || null;
+    }
+
+    function getSelectedPronunciationVoice() {
+      const voices = pronunciationState.voices;
+      if (pronunciationState.mode === 'bubbles') {
+        return voices.find(v => /bubbles/i.test(v.name)) || null;
+      }
+      if (pronunciationState.mode === 'manual') {
+        return voices.find(v => v.voiceURI === pronunciationState.voiceURI) || voices[0] || null;
+      }
+      return getAutomaticVoice();
+    }
+
+    function updatePronunciationStatus() {
+      const status = document.getElementById('pronunciation-status');
+      if (!status) return;
+      const voice = getSelectedPronunciationVoice();
+      if (pronunciationState.mode === 'bubbles' && !voice) {
+        status.textContent = '這台裝置沒有提供 Bubbles 語音。請改用自動推薦或手動選擇。';
+      } else if (voice) {
+        const note = pronunciationState.mode === 'auto'
+          ? (/google\s*us\s*english/i.test(voice.name) ? '（Google US English）' :
+             /^en[-_]US$/i.test(voice.lang || '') ? '（美式英文備用）' : '（其他英文備用）')
+          : '';
+        status.textContent = `目前使用：${voice.name}（${voice.lang}）${note}`;
+      } else {
+        status.textContent = '尚未讀取到英文語音，請稍後重新開啟設定。';
+      }
+    }
+
+    function refreshPronunciationVoices() {
+      pronunciationState.voices = getEnglishVoices();
+      const select = document.getElementById('pronunciation-voice-select');
+      if (select) {
+        select.innerHTML = '';
+        pronunciationState.voices.forEach(voice => {
+          const option = document.createElement('option');
+          option.value = voice.voiceURI;
+          option.textContent = `${voice.name} (${voice.lang})`;
+          select.appendChild(option);
+        });
+        if (pronunciationState.voiceURI && pronunciationState.voices.some(v => v.voiceURI === pronunciationState.voiceURI)) {
+          select.value = pronunciationState.voiceURI;
+        } else if (pronunciationState.voices[0]) {
+          pronunciationState.voiceURI = pronunciationState.voices[0].voiceURI;
+          select.value = pronunciationState.voiceURI;
+        }
+      }
+      updatePronunciationStatus();
+    }
+
+    function savePronunciationSettings() {
+      try {
+        localStorage.setItem('englishGamePronunciationSettings', JSON.stringify({
+          mode: pronunciationState.mode,
+          voiceURI: pronunciationState.voiceURI
+        }));
+      } catch (e) {}
+    }
+
+    function loadPronunciationSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('englishGamePronunciationSettings') || '{}');
+        if (['auto', 'manual', 'bubbles'].includes(saved.mode)) pronunciationState.mode = saved.mode;
+        if (typeof saved.voiceURI === 'string') pronunciationState.voiceURI = saved.voiceURI;
+      } catch (e) {}
+    }
+
+    function syncPronunciationModal() {
+      document.querySelectorAll('input[name="pronunciation-mode"]').forEach(input => {
+        input.checked = input.value === pronunciationState.mode;
+      });
+      document.getElementById('pronunciation-manual-wrap').classList.toggle('hidden', pronunciationState.mode !== 'manual');
+      const select = document.getElementById('pronunciation-voice-select');
+      if (select && pronunciationState.voiceURI) select.value = pronunciationState.voiceURI;
+      updatePronunciationStatus();
+    }
+
+    function openPronunciationModal() {
+      refreshPronunciationVoices();
+      syncPronunciationModal();
+      document.getElementById('pronunciation-modal').classList.remove('hidden');
+    }
+
+    function closePronunciationModal() {
+      document.getElementById('pronunciation-modal').classList.add('hidden');
+      savePronunciationSettings();
+    }
+
+    function speakWord(word) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        const voice = getSelectedPronunciationVoice();
+        if (pronunciationState.mode === 'bubbles' && !voice) {
+          updatePronunciationStatus();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.voice = voice;
+        utter.lang = voice?.lang || 'en-US';
+        utter.rate = 0.85;
+        utter.pitch = 1.05;
+        utter.volume = 1;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function launchConfetti(count = 32) {
+      const layer = document.getElementById('confetti-layer');
+      const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#f472b6', '#a78bfa'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = (20 + Math.random() * 60) + '%';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.setProperty('--dx', (Math.random() - 0.5) * 320 + 'px');
+        el.style.setProperty('--dy', (160 + Math.random() * 260) + 'px');
+        el.style.setProperty('--rot', (Math.random() - 0.5) * 720 + 'deg');
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+    }
+
+    // =========================================================================
+    // 4. QUIZ GENERATION (Brand-new randomization on every retry)
+    // =========================================================================
+    function generateScrambleTiles(word) {
+      const parts = String(word ?? '').trim().split(/\s+/).filter(Boolean);
+      let nextId = 0;
+      return parts.flatMap(part => {
+        const letters = part.toLowerCase().split('').map(ch => ({
+          id: `${nextId++}-${ch}`, ch, used: false
+        }));
+        let shuffled = shuffleArray(letters);
+        let tries = 0;
+        while (shuffled.map(x => x.ch).join('') === part.toLowerCase() && tries < 10) {
+          shuffled = shuffleArray(letters);
+          tries++;
+        }
+        return shuffled;
+      });
+    }
+
+    function generateBlankHints(word) {
+      const len = normalizeAnswer(word).length;
+      const hintCount = Math.ceil(len / 5);
+      const indices = shuffleArray(Array.from({ length: len }, (_, i) => i)).slice(0, hintCount);
+      return new Set(indices);
+    }
+
+    function generateQuiz(sourceWords, distractorWords, counts) {
+      const pool=[...new Map(sourceWords.map(v=>[normalizeAnswer(v.word),v])).values()];
+      const used=new Set(), result=[];
+      ['choice','scramble','blank'].forEach(key=>{
+        const type=QUESTION_TYPES.find(t=>t.key===key), count=Number(counts[key]||0);
+        const words=shuffleArray(pool.filter(v=>!used.has(normalizeAnswer(v.word)))).slice(0,count);
+        if(words.length<count) throw new Error('不重複單字不足，請減少題數。');
+        words.forEach(vocab=>{
+          used.add(normalizeAnswer(vocab.word));
+          const q={type:key,typeLabel:type.label,instruction:type.instruction,vocab,solved:false,wrongCount:0,attemptedWrong:false,feedback:null};
+          if(key==='choice'){
+            const opts=[...new Map(distractorWords.filter(v=>normalizeAnswer(v.word)!==normalizeAnswer(vocab.word)).map(v=>[normalizeAnswer(v.word),v])).values()];
+            q.options=shuffleArray([vocab.word,...shuffleArray(opts).slice(0,3).map(v=>v.word)]); q.selectedOption=null;
+          } else if(key==='scramble'){
+            q.tiles=generateScrambleTiles(vocab.word); q.slots=Array(normalizeAnswer(vocab.word).length).fill(null); q.wordBreaks=getWordBreakPositions(vocab.word);
+          } else {
+            const answer=normalizeAnswer(vocab.word); q.hintIndices=generateBlankHints(answer);
+            q.inputs=Array.from({length:answer.length},(_,i)=>q.hintIndices.has(i)?answer[i]:''); q.wordBreaks=getWordBreakPositions(vocab.word);
+          }
+          result.push(q);
+        });
+      });
+      return result;
+    }
+
+    const selectedGrades=new Set(), selectedUnits=new Set();
+    async function renderUnits(){
+      const root=document.getElementById('unit-options');
+      if(!db){root.textContent='資料庫尚未連線';return;}
+      if(!selectedGrades.size){root.textContent='請先選擇年級';return;}
+      root.textContent='載入中…';
+      const {data,error}=await db.from('vocabulary').select('grade,unit').in('grade',[...selectedGrades].map(Number)).not('unit','is',null);
+      if(error){root.textContent='Unit 載入失敗';return;}
+      const rows=[...new Map((data||[]).filter(x=>x.unit).map(x=>[`${x.grade}::${x.unit}`,x])).values()];
+      root.innerHTML='';
+      [...selectedGrades].sort().forEach(g=>{
+        const block=document.createElement('div');block.className='unit-grade-block';
+        const title=document.createElement('strong');title.textContent=`Grade ${g}`;block.appendChild(title);
+        const wrap=document.createElement('div');wrap.className='unit-options';
+        rows.filter(x=>String(x.grade)===String(g)).forEach(row=>{
+          const key=`${g}::${row.unit}`,label=document.createElement('label');label.className='pick-chip';
+          label.innerHTML=`<input type="checkbox"> ${row.unit}`;
+          const cb=label.querySelector('input');cb.checked=selectedUnits.has(key);
+          cb.onchange=async()=>{cb.checked?selectedUnits.add(key):selectedUnits.delete(key);await refreshWords();};
+          wrap.appendChild(label);
+        });block.appendChild(wrap);root.appendChild(block);
+      });
+    }
+    async function refreshWords(){
+      const status=document.getElementById('selection-status'), label=document.getElementById('available-word-count'), input=document.getElementById('total-question-input');
+      if(!selectedGrades.size||!selectedUnits.size){availableVocabulary=[];label.textContent='可考單字：請選擇範圍';status.textContent='請至少選擇一個 Grade 與 Unit。';updateSliders();return;}
+      const {data,error}=await db.from('vocabulary').select('id,word,meaning,grade,unit,image_url').in('grade',[...selectedGrades].map(Number));
+      if(error){status.textContent='單字讀取失敗';return;}
+      availableVocabulary=[...new Map((data||[]).filter(v=>selectedUnits.has(`${v.grade}::${v.unit}`)&&v.word&&v.meaning).map(v=>[normalizeAnswer(v.word),v])).values()];
+      const n=availableVocabulary.length;label.textContent=`可考單字：${n} 個`;input.max=String(n||1);input.value=String(Math.min(Math.max(1,Number(input.value)||Math.min(15,n)),n||1));
+      status.textContent=`已選 ${selectedGrades.size} 個年級、${selectedUnits.size} 個 Unit，共 ${n} 個不重複單字。`;updateSliders();
+    }
+    function updateSliders(changed=null){
+      const total=Math.max(1,Number(document.getElementById('total-question-input').value)||1),keys=['choice','scramble','blank'];
+      if(changed){const others=keys.filter(k=>k!==changed).reduce((sum,k)=>sum+Number(document.getElementById(k+'-slider').value),0);const el=document.getElementById(changed+'-slider');if(Number(el.value)+others>total)el.value=Math.max(0,total-others);}
+      else {
+        let remaining=total;
+        keys.forEach(k=>{const el=document.getElementById(k+'-slider');const value=Math.min(Number(el.value)||0,remaining);el.value=value;remaining-=value;});
+      }
+      const vals=keys.map(k=>Number(document.getElementById(k+'-slider').value)||0),sum=vals.reduce((a,b)=>a+b,0);
+      keys.forEach((k,i)=>{const el=document.getElementById(k+'-slider');el.max=String(Math.max(0,total-(sum-vals[i])));document.getElementById(k+'-count').textContent=vals[i];});
+      gameQuestionCounts=Object.fromEntries(keys.map((k,i)=>[k,vals[i]]));
+      document.getElementById('allocation-status').textContent=`已分配 ${sum} / ${total} 題${sum<total?'（剩餘不出題）':''}`;
+      document.getElementById('start-btn').disabled=sum===0||!availableVocabulary.length;
+    }
+
+    let unitLoadRequestId = 0;
+    // 5. TIMER
+    // =========================================================================
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      elapsedSeconds = 0;
+      document.getElementById('timer-display').textContent = '00:00';
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        document.getElementById('timer-display').textContent = formatMMSS(elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // 6. DOM RENDERING
+    // =========================================================================
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const summaryScreen = document.getElementById('summary-screen');
+
+    function handleQ1TestShortcut() {
+      q1TapCount++;
+      if (q1TapResetTimer) clearTimeout(q1TapResetTimer);
+      if (q1TapCount >= 5) {
+        q1TapCount = 0;
+        questions.forEach(item => {
+          item.solved = true;
+        });
+        stopTimer();
+        showSummaryScreen();
+        return;
+      }
+      q1TapResetTimer = setTimeout(() => {
+        q1TapCount = 0;
+      }, 1500);
+    }
+
+    function renderNavigator() {
+      const nav = document.getElementById('question-nav');
+      nav.innerHTML = '';
+      let solvedCount = 0;
+
+      questions.forEach((q, idx) => {
+        if (q.solved) solvedCount++;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn';
+        if (idx === currentIndex) btn.classList.add('active');
+        else if (q.solved) btn.classList.add('solved');
+        else if (q.attemptedWrong) btn.classList.add('wrong');
+
+        btn.textContent = q.solved ? `${idx + 1}✓` : `${idx + 1}`;
+        btn.addEventListener('click', () => {
+          if (idx === 0) {
+            handleQ1TestShortcut();
+          } else {
+            q1TapCount = 0;
+          }
+          currentIndex = idx;
+          renderQuestion();
+        });
+        nav.appendChild(btn);
+      });
+
+      document.getElementById('solved-badge').textContent = `已完成 ${solvedCount}/${questions.length}`;
+    }
+
+    function renderFeedback(q) {
+      const box = document.getElementById('feedback-box');
+      // Answer feedback is shown through motion effects, not text messages.
+      box.textContent = '';
+      box.classList.add('hidden');
+      box.classList.remove('feedback-success', 'feedback-error');
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      renderNavigator();
+
+      document.getElementById('q-number-badge').textContent = `第 ${currentIndex + 1} 題`;
+      document.getElementById('q-type-tag').textContent = ` ${q.typeLabel}`;
+      document.getElementById('word-illustration').innerHTML = '<img id="question-image" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;border-radius:14px;">';
+      loadQuestionImage(q.vocab);
+      document.getElementById('word-meaning').textContent = q.vocab.meaning;
+
+      // Automatically pronounce the word whenever a question is first displayed.
+      // A question is considered first displayed only once, even if revisited.
+      if (!q.autoPronounced) {
+        q.autoPronounced = true;
+        window.setTimeout(() => speakWord(q.vocab.word), 250);
+      }
+      document.getElementById('q-instruction').textContent = q.instruction;
+
+      const doneTag = document.getElementById('q-done-tag');
+      const submitBtn = document.getElementById('submit-btn');
+      if (q.solved) {
+        doneTag.classList.remove('hidden');
+        submitBtn.disabled = true;
+        submitBtn.textContent = '🌟 已答對';
+      } else {
+        doneTag.classList.add('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✔️ 送出答案';
+      }
+
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      document.getElementById('next-btn').disabled = currentIndex === questions.length - 1;
+
+      renderFeedback(q);
+
+      const area = document.getElementById('interaction-area');
+      area.innerHTML = '';
+
+      if (q.type === 'choice') renderChoiceUI(q, area);
+      else if (q.type === 'scramble') renderScrambleUI(q, area);
+      else if (q.type === 'blank') renderBlankUI(q, area);
+    }
+
+    function renderChoiceUI(q, area) {
+      area.innerHTML = '';
+      const grid = document.createElement('div');
+      grid.className = 'choice-grid';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = opt;
+        btn.disabled = q.solved;
+        btn.className = 'choice-btn';
+        if (q.selectedOption === opt) {
+          btn.classList.add(q.solved ? 'correct' : 'selected');
+        }
+        btn.addEventListener('click', () => {
+          if (q.solved) return;
+          q.selectedOption = opt;
+          renderChoiceUI(q, area);
+        });
+        grid.appendChild(btn);
+      });
+      area.appendChild(grid);
+    }
+
+    function renderScrambleUI(q, area) {
+      area.innerHTML = '';
+      const slotsRow = document.createElement('div');
+      slotsRow.className = 'slots-row';
+
+      q.slots.forEach((tileId, slotIdx) => {
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        slotBtn.disabled = q.solved || !tileId;
+        const tile = q.tiles.find(t => t.id === tileId);
+        slotBtn.className = 'letter-slot';
+        if (tile) {
+          slotBtn.textContent = tile.ch;
+          slotBtn.classList.add(q.solved ? 'solved' : 'filled');
+          slotBtn.addEventListener('click', () => {
+            if (q.solved) return;
+            tile.used = false;
+            q.slots[slotIdx] = null;
+            renderScrambleUI(q, area);
+          });
+        }
+        slotsRow.appendChild(slotBtn);
+        if (q.wordBreaks && q.wordBreaks.has(slotIdx)) appendWordSpace(slotsRow);
+      });
+
+      const tilesRow = document.createElement('div');
+      tilesRow.className = 'tiles-row';
+
+      q.tiles.forEach((tile, tileIdx) => {
+        const tileBtn = document.createElement('button');
+        tileBtn.type = 'button';
+        tileBtn.textContent = tile.ch;
+        tileBtn.disabled = q.solved || tile.used;
+        tileBtn.className = 'letter-tile' + (tile.used ? ' used' : '');
+        tileBtn.addEventListener('click', () => {
+          if (q.solved) return;
+          const emptyIdx = q.slots.indexOf(null);
+          if (emptyIdx !== -1) {
+            q.slots[emptyIdx] = tile.id;
+            tile.used = true;
+            renderScrambleUI(q, area);
+          }
+        });
+        tilesRow.appendChild(tileBtn);
+        if (q.wordBreaks && q.wordBreaks.has(tileIdx)) appendWordSpace(tilesRow);
+      });
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'btn-clear';
+      clearBtn.textContent = '↺ 清除重填';
+      clearBtn.disabled = q.solved;
+      clearBtn.addEventListener('click', () => {
+        if (q.solved) return;
+        q.slots.fill(null);
+        q.tiles.forEach(t => (t.used = false));
+        renderScrambleUI(q, area);
+      });
+
+      area.appendChild(slotsRow);
+      area.appendChild(tilesRow);
+      area.appendChild(clearBtn);
+    }
+
+    function renderBlankUI(q, area) {
+      area.innerHTML = '';
+      const row = document.createElement('div');
+      row.className = 'slots-row';
+      const editableInputs = [];
+
+      q.inputs.forEach((val, idx) => {
+        if (q.hintIndices.has(idx)) {
+          const box = document.createElement('div');
+          box.className = 'blank-hint';
+          box.textContent = val;
+          row.appendChild(box);
+        } else {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.maxLength = 1;
+          input.value = val;
+          input.disabled = q.solved;
+          input.className = 'blank-input' + (q.solved ? ' solved' : '');
+          input.setAttribute('autocorrect', 'off');
+          input.setAttribute('autocapitalize', 'off');
+          input.setAttribute('spellcheck', 'false');
+          input.setAttribute('autocomplete', 'off');
+
+          const pos = editableInputs.length;
+          editableInputs.push(input);
+
+          input.addEventListener('input', e => {
+            const ch = e.target.value.slice(-1).toLowerCase();
+            e.target.value = ch;
+            q.inputs[idx] = ch;
+            if (ch && editableInputs[pos + 1]) {
+              editableInputs[pos + 1].focus();
+            }
+          });
+          input.addEventListener('keydown', e => {
+            if (e.key === 'Backspace' && !e.target.value && editableInputs[pos - 1]) {
+              editableInputs[pos - 1].focus();
+            } else if (e.key === 'Enter') {
+              checkAnswer();
+            }
+          });
+
+          row.appendChild(input);
+        }
+        if (q.wordBreaks && q.wordBreaks.has(idx)) appendWordSpace(row);
+      });
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'btn-clear';
+      clearBtn.textContent = '↺ 清除重填';
+      clearBtn.disabled = q.solved;
+      clearBtn.addEventListener('click', () => {
+        if (q.solved) return;
+        q.inputs.forEach((_, i) => {
+          if (!q.hintIndices.has(i)) q.inputs[i] = '';
+        });
+        renderBlankUI(q, area);
+      });
+
+      area.appendChild(row);
+      area.appendChild(clearBtn);
+      if (!q.solved && editableInputs[0]) {
+        setTimeout(() => editableInputs[0].focus(), 60);
+      }
+    }
+
+
+    // =========================================================================
+    // 7. ANSWER CHECK, QUIT, SUMMARY
+    // =========================================================================
+    function getAttempt(q) {
+      if (q.type === 'choice') return normalizeAnswer(q.selectedOption || '');
+      if (q.type === 'scramble') {
+        return normalizeAnswer(q.slots.map(id => {
+          const t = q.tiles.find(x => x.id === id);
+          return t ? t.ch : '';
+        }).join(''));
+      }
+      if (q.type === 'blank') return normalizeAnswer(q.inputs.join(''));
+      return '';
+    }
+
+    function checkAnswer() {
+      const q = questions[currentIndex];
+      if (q.solved) return;
+
+      const attempt = getAttempt(q);
+      const card = document.getElementById('question-card');
+
+      const isIncomplete =
+        !attempt ||
+        (q.type === 'scramble' && q.slots.includes(null)) ||
+        (q.type === 'blank' && q.inputs.some(v => !v.trim()));
+
+      if (isIncomplete) {
+        q.feedback = null;
+        renderFeedback(q);
+        return;
+      }
+
+      if (attempt === normalizeAnswer(q.vocab.word)) {
+        q.solved = true;
+        q.feedback = null;
+        playSuccessSound();
+        launchConfetti(32);
+        card.classList.remove('animate-celebrate');
+        void card.offsetWidth;
+        card.classList.add('animate-celebrate');
+        renderQuestion();
+
+        if (questions.every(item => item.solved)) {
+          stopTimer();
+          setTimeout(showSummaryScreen, 950);
+        }
+      } else {
+        q.wrongCount++;
+        q.attemptedWrong = true;
+        q.feedback = null;
+        playWrongSound();
+        const answerArea = document.getElementById('interaction-area');
+        answerArea.classList.remove('animate-shake');
+        void answerArea.offsetWidth;
+        answerArea.classList.add('animate-shake');
+        renderNavigator();
+        renderFeedback(q);
+      }
+    }
+
+    function formatLeaderboardTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${mins} 分 ${secs} 秒`;
+    }
+
+    async function saveGameResult() {
+      if(resultSaved)return;resultSaved=true;
+      const totalWrongs=questions.reduce((sum,q)=>sum+q.wrongCount,0),status=document.getElementById('leaderboard-status');
+      if(!db){status.textContent='尚未設定 Supabase，成績暫時不會寫入資料庫。';return;}
+      const note={total_questions:questions.length,requested_total_questions:Number(document.getElementById('total-question-input').value),
+        grades:gameGrades,units:gameUnits,question_types:gameQuestionCounts};
+      const {error}=await db.from('scores_v2').insert({player_name:(playerName||'小朋友').slice(0,30),duration_seconds:elapsedSeconds,
+        wrong_answers:totalWrongs,total_questions:questions.length,grade:gameGrades.length===1?gameGrades[0]:null,
+        unit:gameUnits.length===1?gameUnits[0].unit:null,mode:'v3',note:JSON.stringify(note)});
+      status.textContent=error?`成績儲存失敗：${error.message}`:'🎉 本次成績已成功儲存！';
+      await loadLeaderboard();
+    }
+    async function loadLeaderboard(){
+      const tbody=document.getElementById('leaderboard-body'),status=document.getElementById('leaderboard-status');
+      if(!db){tbody.innerHTML='<tr><td colspan="5">請先設定 Supabase。</td></tr>';status.textContent='尚未連接資料庫';return;}
+      const {data,error}=await db.from('scores_v2').select('player_name,total_questions,duration_seconds,wrong_answers,created_at')
+        .eq('mode','v3').order('created_at',{ascending:false}).limit(100);
+      if(error){tbody.innerHTML='<tr><td colspan="5">成績紀錄載入失敗，請檢查資料庫欄位與權限。</td></tr>';status.textContent=error.message;return;}
+      tbody.innerHTML='';
+      if(!data?.length){tbody.innerHTML='<tr><td colspan="5">目前還沒有 V3 成績紀錄。</td></tr>';status.textContent='尚無 V3 紀錄';return;}
+      data.forEach(item=>{const tr=document.createElement('tr');const date=item.created_at?new Date(item.created_at).toLocaleString('zh-TW',{hour12:false}):'—';
+        [item.player_name||'—',`${item.total_questions} 題`,formatLeaderboardTime(item.duration_seconds),`${item.wrong_answers} 次`,date]
+        .forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.appendChild(td);});tbody.appendChild(tr);});
+      status.textContent=`共 ${data.length} 筆 V3 紀錄，依時間由新到舊排列`;
+    }
+
+    function showSummaryScreen() {
+      quizScreen.classList.add('hidden');
+      summaryScreen.classList.remove('hidden');
+
+      launchConfetti(60);
+      playSuccessSound();
+
+      const displayName = playerName || '小朋友';
+      document.getElementById('summary-title').textContent = `恭喜 ${displayName} 全部答對！`;
+
+      const mins = Math.floor(elapsedSeconds / 60);
+      const secs = elapsedSeconds % 60;
+      document.getElementById('summary-time').textContent = `${mins} 分 ${secs} 秒`;
+
+      const totalWrongs = questions.reduce((sum, q) => sum + q.wrongCount, 0);
+      document.getElementById('summary-wrongs').textContent = `${totalWrongs} 次`;
+
+      // Collapse error details by default for clean screenshot sharing
+      document.getElementById('error-details').removeAttribute('open');
+
+      const tbody = document.getElementById('summary-table-body');
+      tbody.innerHTML = '';
+      questions.forEach((q, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${q.typeLabel}</td>
+          <td>${q.vocab.word} (${q.vocab.meaning})</td>
+          <td><span class="${q.wrongCount === 0 ? 'badge-ok' : 'badge-err'}">${q.wrongCount} 次</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      saveGameResult();
+    }
+
+    function returnToStart() {
+      stopTimer();
+      q1TapCount = 0;
+      quizScreen.classList.add('hidden');
+      summaryScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    }
+
+    async function startNewQuiz(){
+      const status=document.getElementById('selection-status'),startBtn=document.getElementById('start-btn');
+      const total=Object.values(gameQuestionCounts).reduce((a,b)=>a+b,0);
+      if(!selectedGrades.size||!selectedUnits.size){status.textContent='請至少選擇一個 Grade 與一個 Unit。';return;}
+      if(!total){status.textContent='請至少分配一題。';return;}
+      if(total>availableVocabulary.length){status.textContent='不重複單字不足，請減少題數。';return;}
+      startBtn.disabled=true;startBtn.textContent='⏳ 正在準備題目…';
+      try{
+        const grades=[...selectedGrades].map(Number);
+        const {data:distractors,error}=await db.from('vocabulary').select('id,word,meaning,grade,unit,image_url').in('grade',grades);
+        if(error)throw error;
+        selectedVocabulary=availableVocabulary;distractorVocabulary=distractors||availableVocabulary;
+        gameGrades=grades;gameUnits=[...selectedUnits].map(key=>{const [grade,...parts]=key.split('::');return {grade:Number(grade),unit:parts.join('::')};});
+        gameGrade=grades.length===1?grades[0]:null;gameUnit=gameUnits.length===1?gameUnits[0].unit:null;
+        playerName=document.getElementById('player-name-input').value.trim();resultSaved=false;q1TapCount=0;
+        questions=generateQuiz(selectedVocabulary,distractorVocabulary,gameQuestionCounts);currentIndex=0;
+        startScreen.classList.add('hidden');summaryScreen.classList.add('hidden');quizScreen.classList.remove('hidden');
+        renderQuestion();startTimer();
+      }catch(error){status.textContent=`題目載入失敗：${error.message||error}`;}
+      finally{startBtn.textContent='🚀 開始考試';updateSliders();}
+    }
+
+    // =========================================================================
+    // 8. INIT & EVENT LISTENERS
+    // =========================================================================
+    const gradeRoot=document.getElementById('grade-options');
+    for(let grade=1;grade<=6;grade++){
+      const label=document.createElement('label');label.className='pick-chip';label.innerHTML=`<input type="checkbox" value="${grade}"> Grade ${grade}`;
+      label.querySelector('input').addEventListener('change',async e=>{
+        if(e.target.checked)selectedGrades.add(String(grade));
+        else{selectedGrades.delete(String(grade));[...selectedUnits].filter(k=>k.startsWith(`${grade}::`)).forEach(k=>selectedUnits.delete(k));}
+        await renderUnits();await refreshWords();
+      });gradeRoot.appendChild(label);
+    }
+    loadLeaderboard();
+    document.getElementById('total-question-input').addEventListener('input',()=>updateSliders());
+    ['choice','scramble','blank'].forEach(key=>document.getElementById(key+'-slider').addEventListener('input',()=>updateSliders(key)));
+    loadPronunciationSettings();
+    refreshPronunciationVoices();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = refreshPronunciationVoices;
+    }
+    document.getElementById('pronunciation-settings-btn').addEventListener('click', openPronunciationModal);
+    document.getElementById('pronunciation-close-btn').addEventListener('click', closePronunciationModal);
+    document.getElementById('pronunciation-done-btn').addEventListener('click', closePronunciationModal);
+    document.querySelectorAll('[data-close-pronunciation="true"]').forEach(el => {
+      el.addEventListener('click', closePronunciationModal);
+    });
+    document.querySelectorAll('input[name="pronunciation-mode"]').forEach(input => {
+      input.addEventListener('change', () => {
+        pronunciationState.mode = input.value;
+        syncPronunciationModal();
+        savePronunciationSettings();
+      });
+    });
+    document.getElementById('pronunciation-voice-select').addEventListener('change', event => {
+      pronunciationState.voiceURI = event.target.value;
+      updatePronunciationStatus();
+      savePronunciationSettings();
+    });
+    document.getElementById('pronunciation-test-btn').addEventListener('click', () => {
+      speakWord("Hello! Let's learn some English words.");
+    });
+
+    document.getElementById('start-btn').addEventListener('click', startNewQuiz);
+    document.getElementById('retry-btn').addEventListener('click', returnToStart);
+    document.getElementById('quit-btn').addEventListener('click', returnToStart);
+    document.getElementById('submit-btn').addEventListener('click', checkAnswer);
+    document.getElementById('speak-btn').addEventListener('click', () => {
+      speakWord(questions[currentIndex].vocab.word);
+    });
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    
+
+  </script>
+  <div class="version-label">
+    V3 · 2027/01/01
+  </div>
+</body>
+</html>
