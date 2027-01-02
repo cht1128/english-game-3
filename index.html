@@ -32,6 +32,16 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* iPad / iOS Safari: prevent accidental double-tap page zoom while playing */
+    html, body {
+      touch-action: manipulation;
+      -ms-touch-action: manipulation;
+    }
+    button, a, input, select, textarea, label, [role="button"] {
+      touch-action: manipulation;
+      -ms-touch-action: manipulation;
+    }
+
     body {
       margin: 0;
       padding: 0;
@@ -780,6 +790,14 @@
     }
     .leaderboard h3 { margin: 0 0 8px; text-align: center; color: #92400e; }
     .leaderboard-status { margin: 0 0 8px; text-align: center; color: #64748b; font-size: .85rem; }
+    .leaderboard-filter {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin: 0 0 10px; color: #92400e; font-size: .88rem; font-weight: 700;
+    }
+    .leaderboard-filter select {
+      max-width: 190px; padding: 7px 10px; border: 1px solid #f3d48a;
+      border-radius: 9px; background: #fff; color: #334155; font: inherit;
+    }
     .leaderboard-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
     .leaderboard-table th, .leaderboard-table td { padding: 7px 5px; text-align: center; border-bottom: 1px solid #fde68a; }
     .leaderboard-table th { color: #92400e; }
@@ -914,6 +932,13 @@
     .type-slider-head{display:flex;justify-content:space-between;font-weight:800}
     .type-slider-head b{font-size:1.15rem;color:#047857}
     .allocation-status{text-align:center;font-weight:800;color:#64748b;margin-top:8px}
+    .keyboard-shortcut-hint {
+      margin: 8px 0 0; text-align: center; color: #94a3b8;
+      font-size: 11px; line-height: 1.5;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .keyboard-shortcut-hint { display: none; }
+    }
     .version-label {
       text-align: center;
       color: #9ca3af;
@@ -1071,6 +1096,7 @@
         <button id="prev-btn" type="button" class="btn-nav">⬅️ 上一題</button>
         <button id="next-btn" type="button" class="btn-nav">下一題 ➡️</button>
       </div>
+      <p class="keyboard-shortcut-hint">電腦快捷鍵：Enter 送出答案　← 上一題　→ 下一題</p>
     </section>
 
     <!-- ==================== 3. SUMMARY SCREEN (Screenshot-friendly) ==================== -->
@@ -1111,6 +1137,12 @@
       <section class="leaderboard" aria-labelledby="leaderboard-heading">
         <h3 id="leaderboard-heading">📋 成績紀錄</h3>
         <p id="leaderboard-status" class="leaderboard-status">正在載入成績紀錄…</p>
+        <div class="leaderboard-filter">
+          <label for="leaderboard-name-filter">依名字篩選：</label>
+          <select id="leaderboard-name-filter">
+            <option value="">全部名字</option>
+          </select>
+        </div>
         <div class="summary-table-wrap"><table class="leaderboard-table">
           <thead><tr><th>名字</th><th>題數</th><th>時間</th><th>答錯</th><th>日期</th></tr></thead>
           <tbody id="leaderboard-body"><tr><td colspan="5" class="leaderboard-empty">載入中…</td></tr></tbody>
@@ -1858,9 +1890,21 @@
         card.classList.add('animate-celebrate');
         renderQuestion();
 
+        // Automatically move to the next question after a correct answer.
+        // Keep the final question on screen briefly, then show the summary.
+        const answeredIndex = currentIndex;
         if (questions.every(item => item.solved)) {
           stopTimer();
           setTimeout(showSummaryScreen, 950);
+        } else {
+          setTimeout(() => {
+            if (currentIndex === answeredIndex &&
+                !quizScreen.classList.contains('hidden') &&
+                currentIndex < questions.length - 1) {
+              currentIndex++;
+              renderQuestion();
+            }
+          }, 700);
         }
       } else {
         q.wrongCount++;
@@ -1894,19 +1938,105 @@
       status.textContent=error?`成績儲存失敗：${error.message}`:'🎉 本次成績已成功儲存！';
       await loadLeaderboard();
     }
-    async function loadLeaderboard(){
-      const tbody=document.getElementById('leaderboard-body'),status=document.getElementById('leaderboard-status');
-      if(!db){tbody.innerHTML='<tr><td colspan="5">請先設定 Supabase。</td></tr>';status.textContent='尚未連接資料庫';return;}
-      const {data,error}=await db.from('scores_v2').select('player_name,total_questions,duration_seconds,wrong_answers,created_at')
-        .eq('mode','v3').order('created_at',{ascending:false}).limit(100);
-      if(error){tbody.innerHTML='<tr><td colspan="5">成績紀錄載入失敗，請檢查資料庫欄位與權限。</td></tr>';status.textContent=error.message;return;}
-      tbody.innerHTML='';
-      if(!data?.length){tbody.innerHTML='<tr><td colspan="5">目前還沒有 V3 成績紀錄。</td></tr>';status.textContent='尚無 V3 紀錄';return;}
-      data.forEach(item=>{const tr=document.createElement('tr');const date=item.created_at?new Date(item.created_at).toLocaleString('zh-TW',{hour12:false}):'—';
-        [item.player_name||'—',`${item.total_questions} 題`,formatLeaderboardTime(item.duration_seconds),`${item.wrong_answers} 次`,date]
-        .forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.appendChild(td);});tbody.appendChild(tr);});
-      status.textContent=`共 ${data.length} 筆 V3 紀錄，依時間由新到舊排列`;
+    let leaderboardRows = [];
+
+    function renderLeaderboardRows() {
+      const tbody = document.getElementById('leaderboard-body');
+      const status = document.getElementById('leaderboard-status');
+      const nameFilter = document.getElementById('leaderboard-name-filter');
+      const selectedName = nameFilter?.value || '';
+      const rows = selectedName
+        ? leaderboardRows.filter(item => (item.player_name || '—') === selectedName)
+        : leaderboardRows;
+
+      tbody.innerHTML = '';
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="leaderboard-empty">沒有符合的成績紀錄。</td></tr>';
+      } else {
+        rows.forEach(item => {
+          const tr = document.createElement('tr');
+          const date = item.created_at
+            ? new Date(item.created_at).toLocaleDateString('zh-TW')
+            : '—';
+          [
+            item.player_name || '—',
+            `${item.total_questions} 題`,
+            formatLeaderboardTime(item.duration_seconds),
+            `${item.wrong_answers} 次`,
+            date
+          ].forEach(value => {
+            const td = document.createElement('td');
+            td.textContent = value;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      status.textContent = selectedName
+        ? `「${selectedName}」共 ${rows.length} 筆 V3 紀錄`
+        : `共 ${rows.length} 筆 V3 紀錄，依時間由新到舊排列`;
     }
+
+    async function loadLeaderboard(){
+      const tbody = document.getElementById('leaderboard-body');
+      const status = document.getElementById('leaderboard-status');
+      const nameFilter = document.getElementById('leaderboard-name-filter');
+      if(!db){
+        tbody.innerHTML='<tr><td colspan="5">請先設定 Supabase。</td></tr>';
+        status.textContent='尚未連接資料庫';
+        return;
+      }
+
+      const {data,error}=await db.from('scores_v2')
+        .select('player_name,total_questions,duration_seconds,wrong_answers,created_at')
+        .eq('mode','v3')
+        .order('created_at',{ascending:false})
+        .limit(1000);
+
+      if(error){
+        tbody.innerHTML='<tr><td colspan="5">成績紀錄載入失敗，請檢查資料庫欄位與權限。</td></tr>';
+        status.textContent=error.message;
+        return;
+      }
+
+      leaderboardRows = data || [];
+
+      // Build a dropdown from the 10 most recently active distinct player names.
+      const recentNames = [];
+      const seenNames = new Set();
+      leaderboardRows.forEach(item => {
+        const name = (item.player_name || '—').trim() || '—';
+        if (!seenNames.has(name) && recentNames.length < 10) {
+          seenNames.add(name);
+          recentNames.push(name);
+        }
+      });
+
+      const previousSelection = nameFilter.value;
+      nameFilter.innerHTML = '';
+      const allOption = document.createElement('option');
+      allOption.value = '';
+      allOption.textContent = '全部名字';
+      nameFilter.appendChild(allOption);
+
+      recentNames.forEach(name => {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        nameFilter.appendChild(option);
+      });
+
+      if (recentNames.includes(previousSelection)) {
+        nameFilter.value = previousSelection;
+      } else {
+        nameFilter.value = '';
+      }
+
+      renderLeaderboardRows();
+    }
+
+    document.getElementById('leaderboard-name-filter').addEventListener('change', renderLeaderboardRows);
 
     function showSummaryScreen() {
       quizScreen.classList.add('hidden');
@@ -2031,6 +2161,39 @@
       if (currentIndex < questions.length - 1) {
         currentIndex++;
         renderQuestion();
+      }
+    });
+
+    // Desktop keyboard shortcuts: Enter = submit, Left/Right = previous/next.
+    // Do not hijack arrow keys while the user is typing in an editable control.
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat) return;
+      if (startScreen.classList.contains('hidden') === false ||
+          quizScreen.classList.contains('hidden') ||
+          !questions.length) return;
+
+      const target = event.target;
+      const isEditing = target && (
+        target.isContentEditable ||
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
+      );
+
+      if (event.key === 'Enter') {
+        if (isEditing && target.tagName !== 'INPUT') return;
+        event.preventDefault();
+        checkAnswer();
+      } else if (!isEditing && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      } else if (!isEditing && event.key === 'ArrowRight') {
+        event.preventDefault();
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        }
       }
     });
 
